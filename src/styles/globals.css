@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #1B2D4F;
+  --navy-light: #2A3F6B;
+  --gold: #C9A96E;
+  --gold-light: #D8B676;
+  --cream: #F8F6F2;
+  --cream-dark: #F0EDE6;
+  --border: #E5E1DA;
+  --text: #1A1A1A;
+  --text-muted: #6B7280;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-gray-900 font-sans antialiased;
+    background-color: var(--cream);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* Announcement Bar */
+  .announcement-bar {
+    background-color: var(--navy);
+    @apply text-white text-sm py-2.5 text-center font-sans;
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    background-color: var(--navy);
+    @apply text-white font-semibold px-8 py-3.5 rounded-none
+           transition-all duration-200
+           inline-flex items-center gap-2 tracking-wide text-sm uppercase;
+  }
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  /* Gold Button */
+  .btn-gold {
+    background-color: var(--gold);
+    @apply text-white font-semibold px-8 py-3.5 rounded-none
+           transition-all duration-200
+           inline-flex items-center gap-2 tracking-wide text-sm uppercase;
+    box-shadow: 0 4px 16px rgba(201, 169, 110, 0.4);
+  }
+  .btn-gold:hover {
+    background-color: #b8913a;
+  }
+
+  /* Outline Button */
+  .btn-outline {
+    @apply border-2 font-semibold px-8 py-3 rounded-none
+           transition-all duration-200
+           inline-flex items-center gap-2 tracking-wide text-sm uppercase;
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+  .btn-outline:hover {
+    background-color: var(--navy);
+    color: #fff;
+  }
+
+  /* Product Card — group removed from @apply, add it in JSX instead */
+  .product-card {
+    @apply bg-white cursor-pointer overflow-hidden;
+    box-shadow: 0 2px 8px rgba(27, 45, 79, 0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .product-card:hover {
+    box-shadow: 0 8px 24px rgba(27, 45, 79, 0.16);
+    transform: translateY(-2px);
+  }
+
+  /* Section Title */
+  .section-title {
+    @apply font-serif mb-3;
+    color: var(--navy);
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+
+  .section-subtitle {
+    @apply font-sans text-base leading-relaxed;
+    color: var(--text-muted);
+  }
+
+  /* Trust Badge */
+  .trust-badge {
+    @apply flex flex-col items-center text-center gap-2;
+  }
+
+  /* Nav Link */
+  .nav-link {
+    @apply text-sm font-medium uppercase tracking-wider
+           transition-colors duration-200 relative;
+    color: var(--navy);
+  }
+  .nav-link:hover {
+    color: var(--gold);
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-0.5 transition-all duration-200;
+    background-color: var(--gold);
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Badge */
+  .badge-sale {
+    background-color: var(--navy);
+    @apply text-white text-xs font-bold px-2.5 py-1 uppercase tracking-wider;
+  }
+
+  .badge-new {
+    background-color: var(--gold);
+    @apply text-white text-xs font-bold px-2.5 py-1 uppercase tracking-wider;
+  }
+
+  /* Input */
+  .input-field {
+    @apply w-full bg-white px-4 py-3 text-sm
+           focus:outline-none focus:ring-1
+           transition-colors duration-200 rounded-none;
+    border: 1px solid var(--border);
+  }
+  .input-field:focus {
+    border-color: var(--navy);
+    --tw-ring-color: var(--navy);
+  }
+
+  /* Cart Sidebar */
+  .cart-overlay {
+    @apply fixed inset-0 z-50;
+    background: rgba(0,0,0,0.5);
+  }
+
+  .cart-drawer {
+    @apply fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl;
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  /* Swatch */
+  .fabric-swatch {
+    @apply w-10 h-10 rounded-full cursor-pointer border-2 transition-all duration-150;
+    border-color: transparent;
+  }
+
+  .fabric-swatch.active,
+  .fabric-swatch:hover {
+    border-color: var(--navy);
+    transform: scale(1.1);
+  }
+
+  /* Divider */
+  .divider-text {
+    @apply flex items-center gap-4 my-8;
+  }
+
+  .divider-text::before,
+  .divider-text::after {
+    content: '';
+    @apply flex-1 h-px;
+    background-color: var(--border);
+  }
+
+  /* Gold accent line */
+  .gold-line {
+    @apply w-16 h-0.5 mx-auto my-4;
+    background-color: var(--gold);
+  }
+}
+
+@layer utilities {
+  .text-navy { color: var(--navy); }
+  .text-gold { color: var(--gold); }
+  .bg-navy { background-color: var(--navy); }
+  .bg-gold { background-color: var(--gold); }
+  .bg-cream { background-color: var(--cream); }
+  .border-gold { border-color: var(--gold); }
+  .border-navy { border-color: var(--navy); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--navy); }
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
